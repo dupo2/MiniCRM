@@ -1,0 +1,64 @@
+<div class="card">
+    <div class="card-header">
+      <h1 class="card-title text-center">Įmonės registracija</h1>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="companyForm" (ngSubmit)="onSubmit()" novalidate>
+        <!-- Įmonės pavadinimas -->
+        <div class="mb-3">
+          <label for="companyName" class="form-label">Įmonės pavadinimas</label>
+          <input id="companyName" type="text" formControlName="companyName" class="form-control" [ngClass]="{ 'is-invalid': companyForm.get('companyName')?.invalid && (companyForm.get('companyName')?.dirty || companyForm.get('companyName')?.touched) }" />
+          <div *ngIf="companyForm.get('companyName')?.invalid && (companyForm.get('companyName')?.dirty || companyForm.get('companyName')?.touched)" class="invalid-feedback">
+            <div *ngIf="companyForm.get('companyName')?.hasError('required')">Laukas privalomas.</div>
+            <div *ngIf="companyForm.get('companyName')?.hasError('minlength')">Turi būti bent 2 simboliai.</div>
+            <div *ngIf="companyForm.get('companyName')?.hasError('maxlength')">Turi būti ne daugiau kaip 30 simbolių.</div>
+          </div>
+        </div>
+
+        <!-- Įmonės kodas -->
+        <div class="mb-3">
+          <label for="companyCode" class="form-label">Įmonės kodas</label>
+          <input id="companyCode" type="text" formControlName="companyCode" class="form-control" [ngClass]="{ 'is-invalid': companyForm.get('companyCode')?.invalid && (companyForm.get('companyCode')?.dirty || companyForm.get('companyCode')?.touched) }" />
+          <div *ngIf="companyForm.get('companyCode')?.invalid && (companyForm.get('companyCode')?.dirty || companyForm.get('companyCode')?.touched)" class="invalid-feedback">
+            <div *ngIf="companyForm.get('companyCode')?.hasError('pattern')">Leidžiami tik skaičiai.</div>
+          </div>
+        </div>
+
+        <!-- PVM kodas -->
+        <div class="mb-3">
+          <label for="vatCode" class="form-label">PVM registracijos kodas</label>
+          <input id="vatCode" type="text" formControlName="vatCode" class="form-control" [ngClass]="{ 'is-invalid': companyForm.get('vatCode')?.invalid && (companyForm.get('vatCode')?.dirty || companyForm.get('vatCode')?.touched) }" />
+          <div *ngIf="companyForm.get('vatCode')?.invalid && (companyForm.get('vatCode')?.dirty || companyForm.get('vatCode')?.touched)" class="invalid-feedback">
+            <div *ngIf="companyForm.get('vatCode')?.hasError('pattern')">Formatas: skaičiai arba LT[skaičiai].</div>
+          </div>
+        </div>
+
+        <!-- Adresas -->
+        <div class="mb-3">
+          <label for="address" class="form-label">Adresas</label>
+          <input id="address" type="text" formControlName="address" class="form-control" />
+        </div>
+
+        <!-- El. paštas -->
+        <div class="mb-3">
+          <label for="email" class="form-label">El. pašto adresas</label>
+          <input id="email" type="email" formControlName="email" class="form-control" [ngClass]="{ 'is-invalid': companyForm.get('email')?.invalid && (companyForm.get('email')?.dirty || companyForm.get('email')?.touched) }" />
+          <div *ngIf="companyForm.get('email')?.invalid && (companyForm.get('email')?.dirty || companyForm.get('email')?.touched)" class="invalid-feedback">
+            <div *ngIf="companyForm.get('email')?.hasError('required')">Laukas privalomas.</div>
+            <div *ngIf="companyForm.get('email')?.hasError('email')">Neteisingas el. pašto formatas.</div>
+          </div>
+        </div>
+
+        <!-- Telefonas -->
+        <div class="mb-3">
+          <label for="phone" class="form-label">Telefonas</label>
+          <input id="phone" type="tel" formControlName="phone" class="form-control" placeholder="+37065312345" [ngClass]="{ 'is-invalid': companyForm.get('phone')?.invalid && (companyForm.get('phone')?.dirty || companyForm.get('phone')?.touched) }" />
+          <div *ngIf="companyForm.get('phone')?.invalid && (companyForm.get('phone')?.dirty || companyForm.get('phone')?.touched)" class="invalid-feedback">
+            <div *ngIf="companyForm.get('phone')?.hasError('pattern')">Neteisingas formatas. Pavyzdys: +37065312345.</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="companyForm.invalid">Registruotis</button>
+      </form>
+    </div>
+  </div>
