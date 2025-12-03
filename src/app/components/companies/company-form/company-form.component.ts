@@ -12,6 +12,9 @@ import { CompanyService } from '../../../services/company.service';
 })
 export class CompanyFormComponent {
   companyForm: FormGroup;
+  isLoading = false;
+  successMessage: string | null = null;
+  errorMessage: string | null = null;
 
   constructor(private fb: FormBuilder, private companyService: CompanyService) {
     this.companyForm = this.fb.group({
@@ -26,8 +29,25 @@ export class CompanyFormComponent {
 
   onSubmit(): void {
     if (this.companyForm.valid) {
-      console.log('Formos duomenys:', this.companyForm.value);
-      // Ateityje čia kviesime companyService, kad išsaugotume duomenis
+      this.isLoading = true;
+      this.successMessage = null;
+      this.errorMessage = null;
+
+      this.companyService.addCompany(this.companyForm.value).subscribe({
+        next: () => {
+          this.isLoading = false;
+          this.successMessage = 'Įmonė sėkmingai išsaugota!';
+          this.companyForm.reset();
+          
+          // Paslepiame sėkmės žinutę po 3 sekundžių
+          setTimeout(() => this.successMessage = null, 3000);
+        },
+        error: (error) => {
+          console.error(error);
+          this.isLoading = false;
+          this.errorMessage = 'Nepavyko išsaugoti duomenų. Patikrinkite interneto ryšį arba DB nustatymus.';
+        }
+      });
     } else {
       this.companyForm.markAllAsTouched();
     }
